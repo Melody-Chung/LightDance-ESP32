@@ -63,9 +63,13 @@ void Player::Loop() {
                     ESP_LOGI("player.cpp", "Received Event!");
                     handleEvent(event);
                     if(event.type == EVENT_KILL) {
+                        stopTimer(); 
+                        deinitTimer();
+                        deinitDrivers();
                         break;
                     }
-                } else {
+                } 
+                else {
                     ESP_LOGI("player.cpp", "xQueueReceive Timeout!");
                 }
             }
